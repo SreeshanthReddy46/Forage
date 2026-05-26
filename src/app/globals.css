@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #d4d4d8; /* Muted zinc-300 */
+  --primary: #a1a1aa; /* Steel zinc-400 */
+  --secondary: #52525b; /* Dark zinc-600 */
+  --card: #030303; /* Near solid black card */
+  --border: rgba(255, 255, 255, 0.03); /* Extremely faint borders */
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  
+  --animate-aurora: aurora 30s infinite alternate;
+  --animate-float: float 8s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 4s ease-in-out infinite alternate;
+  --animate-grid-move: grid-move 40s linear infinite;
+  
+  --font-sans: var(--font-geist-sans), Inter, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
+@keyframes aurora {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+    filter: blur(120px);
+  }
+  50% {
+    transform: translate(5px, -10px) scale(1.02);
+    filter: blur(130px);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+    filter: blur(120px);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes pulse-glow {
+  0% {
+    opacity: 0.05;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.02);
+  }
+  100% {
+    opacity: 0.15;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+  }
+}
+
+@keyframes grid-move {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 0% 100%;
+  }
+}
+
+
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+}
+
+/* Glassmorphism helpers */
+.glass {
+  background: rgba(3, 3, 3, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.glass-premium {
+  background: rgba(255, 255, 255, 0.005);
+  backdrop-filter: blur(32px);
+  border: 1px solid rgba(255, 255, 255, 0.015);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+}
+
+.glow-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.glow-card:hover::after {
+  opacity: 1;
+}
+
+/* Ambient light overlay */
+.ambient-glow {
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.01) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Infinite text crawl or marquees */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 60s linear infinite;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Premium Navbar Capsule Transitions */
+.nav-capsule-transition {
+  transition-property: background-color, border-color, backdrop-filter, box-shadow, border-radius, padding;
+  transition-duration: 500ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* GPU-Accelerated Wave horizontal drift for preloader */
+@keyframes wave-drift-slow {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-600px, 0, 0);
+  }
+}
+@keyframes wave-drift-fast {
+  0% {
+    transform: translate3d(-600px, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-wave-slow {
+  animation: wave-drift-slow 6s linear infinite;
+}
+.animate-wave-fast {
+  animation: wave-drift-fast 4s linear infinite;
+}
+
