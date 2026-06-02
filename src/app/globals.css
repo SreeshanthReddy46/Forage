@@ -132,6 +132,56 @@ body {
   pointer-events: none;
 }
 
+/* Running Electric Current Border Beam Effect */
+.electric-current-border {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.2px;
+  pointer-events: none;
+  z-index: 20;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  overflow: hidden;
+}
+
+.electric-current-border::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0%,
+    transparent 60%,
+    #fbbf24 80%, /* Yellowish Gold */
+    #fffcf0 92%, /* Bright white-yellow hot current core */
+    #fbbf24 96%, /* Yellowish Gold */
+    transparent 100%
+  );
+  animation: rotate-current 4.5s linear infinite;
+  opacity: 0.85; /* Continuous high visibility */
+  transition: opacity 0.5s ease, animation-duration 0.5s ease;
+}
+
+.group:hover .electric-current-border::before,
+.group\/column:hover .electric-current-border::before {
+  opacity: 1;
+  animation-duration: 2.0s; /* Speed up current when active */
+}
+
+@keyframes rotate-current {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
 /* Infinite text crawl or marquees */
 .marquee-track {
   display: flex;

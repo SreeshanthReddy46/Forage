@@ -152,9 +152,10 @@ export default function PricingCalculator() {
           </div>
 
           {/* Right panel: Pricing Display */}
-          <div className="lg:col-span-5 relative overflow-hidden bg-gradient-to-tr from-[#0b0b14] to-[#121222] border border-white/10 rounded-3xl p-8 flex flex-col justify-between shadow-[0_15px_40px_rgba(0,0,0,0.5)]">
+          <div className="lg:col-span-5 relative overflow-hidden bg-gradient-to-tr from-[#0b0b14] to-[#121222] border border-white/10 rounded-3xl p-8 flex flex-col justify-between shadow-[0_15px_40px_rgba(0,0,0,0.5)] group">
+            <div className="electric-current-border" />
             <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-primary/10 to-transparent rounded-bl-full pointer-events-none" />
-
+ 
             <div>
               <div className="flex items-center gap-2 mb-6">
                 <Award className="w-4 h-4 text-primary animate-pulse" />
