@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🌌 Forage — Celestial Premium Portfolio & Interactive Showcase
 
-## Getting Started
+Welcome to **Forage**, an ultra-premium, cinematic, and highly interactive digital portfolio and studio platform built to wow clients at first glance. Leveraging cutting-edge WebGL/Canvas mechanics, smooth hardware-accelerated animations, and sleek dark-mode aesthetics, Forage delivers an exceptional visual experience.
 
-First, run the development server:
+---
 
+## 🌟 Executive Features (Client-Facing Visual Highlights)
+
+### ⚡ 1. Continuous Gold Electric Border Currents
+*   **The Effect**: A running gold current outline that continuously sweeps around the rounded perimeter of key showcase panels and estimate cards.
+*   **Aesthetics**: Features a brilliant white-yellow core with glowing amber-gold edges, creating the impression of high-speed glowing currents flowing along a microcircuit.
+*   **Interactive Velocity**: In its resting state, it flows gracefully; when hovered, it accelerates instantly to highlight focus and tactile responsiveness.
+
+### 🎆 2. Corner Firecracker Sparklers
+*   **The Effect**: An active spray of multi-colored firecracker sparkles shooting from the four shell corners of task logs and cards when hovered.
+*   **Physics Engine**: Includes trajectory motion-blurred trails, physical drag, and gravitational arcing to simulate realistic burning embers.
+*   **Festive Palette**: Features a glorious blend of cyan, indigo, and violet theme colors combined with vibrant amber gold, electric orange, ruby red, emerald green, and magenta sparks.
+
+### 📊 3. Build Value Estimator
+*   **The Effect**: A fully transparent investment calculation panel allowing clients to dynamically adjust screen count and choose luxury tiers (Premium Studio, Awwwards Elite, Celestial Luxury) with real-time price estimation.
+*   **Glow Outline**: Styled with the continuous gold electric current borders to match the platform's visual identity.
+
+### 🎵 4. Ethereal Audio System
+*   **The Effect**: Ambient, low-frequency cosmic synthesizers playing softly in the background, paired with subtle, glass-like chime tones triggered during navigation clicks and hover actions. Fully togglable for an unobtrusive experience.
+
+### 🎨 5. Glassmorphism & Cosmic Particle Fields
+*   **The Effect**: Floating 60fps cosmic space particles reacting to cursor coordinates, supported by premium dual-layer backdrop blurs and smooth isometric scrolling courtesy of GSAP and Lenis.
+
+---
+
+## 🛠️ Technology Stack (Developer Specifications)
+
+Forage is constructed using modern, performant framework standards to ensure speed, SEO perfection, and smooth animation frame rates:
+
+*   **Core**: [Next.js](https://nextjs.org/) (React 19, TypeScript) utilizing the App Router configuration.
+*   **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) with native PostCSS integrations for hardware-accelerated class transitions.
+*   **Animation**: [Framer Motion](https://www.framer.com/motion/) for fluid state morphs and [GSAP](https://gsap.com/) for precision-timeline visual orchestrations.
+*   **Scrolling**: [Lenis](https://lenis.darkroom.engineering/) for high-precision, non-blocking smooth physics scrolling.
+*   **Icons**: [Lucide React](https://lucide.dev/) for crisp vector representations.
+
+---
+
+## 🚀 Getting Started (Local Development)
+
+To run the development server locally:
+
+### 1. Install Dependencies
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Launch Development Server
+```bash
+npm run dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open [http://localhost:3000](http://localhost:3000) inside your web browser to view the interactive application. Modified components will instantly auto-update using Hot Module Replacement (HMR).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 📁 Repository Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+├── src/
+│   ├── app/                # Next.js App Router (Layouts & Global CSS)
+│   │   ├── globals.css     # Conic current border definitions & variables
+│   │   └── page.tsx        # Main application landing page
+│   └── components/
+│       ├── navbar/         # Cinematic Navbar Capsules
+│       ├── hero/           # Dynamic Hero Header with custom text effects
+│       ├── projects/       # WorkInProgress & Showcase components
+│       └── ui/             # Reusable interactive systems (Audio, Estimator, Cursors)
+├── public/                 # Static asset vectors, audio chimes, & ambient layers
+└── package.json            # Script commands and dependencies
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## ⚡ Deployment & Hosting
 
-## Deploy on Vercel
+Forage compiles into a highly optimized, static-ready distribution suitable for edge delivery:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+*   **Build Production Bundle**:
+    ```bash
+    npm run build
+    ```
+*   **Recommended Hosting**: [Vercel](https://vercel.com/) or [Cloudflare Pages](https://pages.cloudflare.com/) for lightning-fast worldwide CDN caching and sub-second page loads.
